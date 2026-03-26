@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clínica Veterinaria San Francisco</title>
+    <meta
+      name="description"
+      content="Atención veterinaria, peluquería canina, cirugías, farmacia y alimentos para mascotas en Las Condes."
+    />
+    <style>
+      :root {
+        --primary: #574a9d;
+        --primary-dark: #3f3678;
+        --secondary: #5f9f45;
+        --accent: #8d83cc;
+        --text: #1f2440;
+        --muted: #616985;
+        --bg: #f8f7fd;
+        --card: #ffffff;
+        --border: #ddd9ef;
+        --shadow: 0 18px 40px rgba(37, 41, 86, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #fbfaff 0%, #f1eff9 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 28px 0 56px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 0 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 18px;
+        background: white;
+        box-shadow: var(--shadow);
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 1.08rem;
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(87, 74, 157, 0.08);
+        color: var(--primary-dark);
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2rem, 4vw, 3.45rem);
+        line-height: 1.04;
+        margin: 0 0 18px;
+      }
+
+      .hero-copy p {
+        font-size: 1.08rem;
+        line-height: 1.7;
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        box-shadow: var(--shadow);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .microcopy {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .hero-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        min-height: 460px;
+      }
+
+      .section {
+        padding: 32px 0 24px;
+      }
+
+      .section-head {
+        max-width: 720px;
+        margin-bottom: 24px;
+      }
+
+      .section-head h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .services {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .reviews {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .review-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .stars {
+        color: #f2b94b;
+        letter-spacing: 2px;
+        font-size: 1rem;
+        margin-bottom: 12px;
+      }
+
+      .review-card p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .review-card strong {
+        display: block;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .card.highlight {
+        background: linear-gradient(135deg, rgba(87, 74, 157, 0.1), rgba(95, 159, 69, 0.08));
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .info-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .info-item {
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: #fbfbff;
+        border: 1px solid var(--border);
+      }
+
+      .info-item strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .location-card {
+        background: linear-gradient(135deg, rgba(87, 74, 157, 0.11), rgba(141, 131, 204, 0.14));
+        border-color: #cdc6ee;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: white;
+        border: 1px solid var(--border);
+        color: var(--primary-dark);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .final-cta {
+        margin: 40px 0 56px;
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        color: white;
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: var(--shadow);
+      }
+
+      .final-cta h2 {
+        margin: 0 0 10px;
+      }
+
+      .final-cta p {
+        margin: 0 0 18px;
+        color: rgba(255, 255, 255, 0.88);
+        max-width: 760px;
+        line-height: 1.7;
+      }
+
+      .footer {
+        padding: 0 0 32px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .services,
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-card img {
+          min-height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="topbar">
+          <div class="brand">
+            <img src="assets/logo.jpg" alt="Logo Clínica Veterinaria San Francisco" />
+            <div>
+              <strong>Clínica Veterinaria San Francisco</strong>
+              <span>Atención veterinaria y cuidado integral para tu mascota</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Las Condes · Consultas, cirugías, farmacia y peluquería canina</div>
+            <h1>Cuidado veterinario cercano para perros y gatos en Las Condes</h1>
+            <p>
+              Atención veterinaria, cirugías, peluquería canina, farmacia y alimentos para el cuidado de tu mascota
+              en <strong>Paul Harris Sur 931, Las Condes</strong>.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="tel:+56222295743">Llamar ahora</a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Veterinaria+San+Francisco,+Paul+Harris+Sur+931,+Las+Condes,+Chile"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ver ubicación
+              </a>
+            </div>
+            <div class="microcopy">
+              Dirección: <strong>Paul Harris Sur #931, Las Condes, Chile</strong><br />
+              Teléfonos: <strong>(2) 2229 5743</strong> · <strong>+56 9 9337 6646</strong><br />
+              Email: <strong>veterinariasanfrancisco@yahoo.es</strong>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <img src="assets/local-front.jpg" alt="Fachada de Clínica Veterinaria San Francisco" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Servicios principales</h2>
+            <p>
+              Una clínica veterinaria local para consultas, cuidados frecuentes y atención práctica para perros y gatos.
+            </p>
+          </div>
+          <div class="grid services">
+            <article class="card">
+              <h3>Consulta veterinaria</h3>
+              <p>Atención general para revisar la salud y bienestar de perros y gatos.</p>
+            </article>
+            <article class="card">
+              <h3>Cirugías</h3>
+              <p>Apoyo en procedimientos y atención clínica para distintos requerimientos veterinarios.</p>
+            </article>
+            <article class="card">
+              <h3>Peluquería canina</h3>
+              <p>Cuidado, higiene y mantención para tu perro en un entorno cercano y local.</p>
+            </article>
+            <article class="card">
+              <h3>Farmacia veterinaria</h3>
+              <p>Productos y apoyo para tratamientos y cuidados frecuentes de tu mascota.</p>
+            </article>
+            <article class="card">
+              <h3>Alimentos</h3>
+              <p>Disponibilidad de alimentos para acompañar el cuidado diario de perros y gatos.</p>
+            </article>
+            <article class="card highlight">
+              <h3>Atención local y confiable</h3>
+              <p>Una veterinaria de barrio en Las Condes para consultas, cuidados y orientación práctica.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+            <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Opiniones que ayudan a generar confianza</h2>
+            <p>
+              La confianza y la buena atención son parte importante al momento de elegir una clínica veterinaria.
+            </p>
+          </div>
+          <div class="grid reviews">
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Muy buena atención, siempre explican con claridad y tratan a las mascotas con mucho cariño.</p>
+              <strong>Cliente</strong>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Nos gusta porque es cercana, fácil de ubicar y resuelven bien consultas frecuentes.</p>
+              <strong>Familia del sector</strong>
+            </article>
+            <article class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>Da confianza encontrar una clínica con servicios claros, contacto visible y una ubicación fácil de encontrar.</p>
+              <strong>Dueño de mascota</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Información práctica</h2>
+            <p>Todo lo esencial para ubicar la clínica y contactarte de forma rápida.</p>
+          </div>
+          <div class="grid info-grid">
+            <div class="info-list">
+              <div class="info-item location-card">
+                <strong>Ubicación</strong>
+                Paul Harris Sur #931, Las Condes, Región Metropolitana, Chile
+                <div class="badges">
+                  <span class="badge">Las Condes</span>
+                  <span class="badge">Cómo llegar fácil</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <strong>Teléfonos</strong>
+                <a href="tel:+56222295743">(2) 2229 5743</a><br />
+                <a href="tel:+56993376646">+56 9 9337 6646</a>
+              </div>
+              <div class="info-item">
+                <strong>Email</strong>
+                <a href="mailto:veterinariasanfrancisco@yahoo.es">veterinariasanfrancisco@yahoo.es</a>
+              </div>
+            </div>
+            <div class="info-list">
+              <div class="info-item">
+                <strong>Horario referencial encontrado en directorios públicos</strong>
+                Martes a sábado: 10:00 a 19:00<br />
+                Lunes: cerrado
+              </div>
+              <div class="info-item">
+                <strong>Reputación visible online</strong>
+                Referencias públicas muestran buena valoración de clientes y más de 200 reseñas en algunos directorios.
+              </div>
+              <div class="info-item">
+                <strong>Redes y presencia local</strong>
+                Clínica Veterinaria San Francisco aparece en directorios y referencias sociales locales del sector.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="final-cta">
+          <h2>¿Necesitas atención para tu mascota?</h2>
+          <p>
+            Contáctate con Clínica Veterinaria San Francisco para consultas, orientación y servicios veterinarios
+            en Las Condes.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-secondary" href="tel:+56222295743">Llamar</a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Veterinaria+San+Francisco,+Paul+Harris+Sur+931,+Las+Condes,+Chile"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      Demo inicial de landing para Clínica Veterinaria San Francisco.
+    </footer>
+  </body>
+</html>
